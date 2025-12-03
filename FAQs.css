@@ -1,35 +1,81 @@
+:root {
+    --primary-blue: #5dade2;
+    --primary-blue-hover: #3498db;
+    --bg-soft: #f4faff;
+    --text-dark: #2c3e50;
+    --border-light: #d6eaf8;
+}
+
 body {
-    background-color: #f8f9fa;
+    background: linear-gradient(to bottom, var(--bg-soft), #ffffff);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: var(--text-dark);
+}
+
+header {
+    background-color: white;
+    padding-left: 18px;
+    padding-right: 18px;
+    border-bottom: 2px solid var(--border-light);
+    box-shadow: 0 4px 10px rgba(93, 173, 226, 0.18);
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue-hover) !important;
 }
 
 .faq-header {
     text-align: center;
-    margin: 50px 0;
-    color: #343a40;
-}
-
-.accordion-item {
-    border: none;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-blue-hover);
+    margin-top: 40px;
+    margin-bottom: 40px;
 }
 
 .accordion-button {
-    background-color: #ffffff;
-    color: #343a40;
-    font-weight: 500;
+    background-color: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .accordion-button:not(.collapsed) {
-    background-color: #e9ecef;
-    color: #212529;
+    background-color: var(--primary-blue-hover);
+    color: #fff;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(93, 173, 226, 0.5);
 }
 
 .accordion-body {
     background-color: #ffffff;
-    color: #495057;
+    color: var(--text-dark);
+    padding: 20px;
+    border-top: 1px solid var(--border-light);
 }
 
-.container {
-    max-width: 800px;
+.accordion-item {
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(93, 173, 226, 0.15);
+    overflow: hidden;
+}
+
+@media (max-width: 767px) {
+    .faq-header {
+        font-size: 26px;
+    }
+
+    .accordion-body {
+        font-size: 14px;
+        padding: 15px;
+    }
 }

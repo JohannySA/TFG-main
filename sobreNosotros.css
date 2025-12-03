@@ -1,52 +1,78 @@
+:root {
+    --primary-blue: #5dade2;
+    --primary-blue-hover: #3498db;
+    --bg-light: #f8f9fa;
+    --text-dark: #2c3e50;
+    --border-light: #d6eaf8;
+}
+
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f8f9fa;
+    background: linear-gradient(to bottom, #ffffff, var(--bg-light));
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: var(--text-dark);
+}
+
+header {
+    background-color: white;
+    border-bottom: 2px solid var(--border-light);
+    box-shadow: 0 4px 10px rgba(93, 173, 226, 0.18);
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue-hover) !important;
+}
+
+section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.bg-light {
+    background-color: var(--bg-light) !important;
 }
 
 h2 {
+    font-size: 28px;
     font-weight: 700;
-    color: #333;
+    color: var(--primary-blue-hover);
+    margin-bottom: 20px;
 }
 
-p, ul {
-    color: #666;
-    font-size: 1.1rem;
+p {
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.list-unstyled li {
-    margin-bottom: 0.75rem;
-    font-size: 1.1rem;
+.fas {
+    color: var(--primary-blue);
+    transition: transform 0.3s ease;
 }
 
-.btn-primary {
-    transition: background-color 0.3s ease;
+.fas:hover {
+    transform: scale(1.1);
 }
 
-.btn-primary:hover {
-    background-color: #0056b3;
+.row {
+    margin-bottom: 50px;
+    align-items: center;
 }
 
-section.bg-light {
-    background-color: #f9f9f9 !important;
-}
-
-.fa-5x {
-    color: #007bff;
-    opacity: 0.8;
-}
-
-footer a {
-    text-decoration: none;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-/* Responsive adjustments */
+/* Invertir filas en dispositivos pequeños (funciona por favor) */
 @media (max-width: 767px) {
-    .fa-5x {
-        font-size: 3.5rem;
-        margin-bottom: 1.5rem;
+    .flex-md-row-reverse {
+        flex-direction: column !important;
+    }
+    h2 {
+        font-size: 24px;
+    }
+    p {
+        font-size: 14px;
     }
 }

@@ -1,0 +1,53 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    margin: 0;
+    padding: 0;
+}
+
+.login-container {
+    min-height: 80vh;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#panelIzquierdaLogin {
+    flex: 1;
+    min-width: 300px;
+    background-color: #36a2ff;
+    padding: 50px 30px;
+    color: white;
+}
+
+#titulo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#texto {
+    font-size: 1.1rem;
+}
+
+#panelDerechaLogin {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 30px;
+}
+
+#formularioContenedorLogin {
+    width: 100%;
+}
+
+input.form-control {
+    border-radius: 5px;
+    padding: 10px;
+}
+
+button#botonLogin {
+    padding: 10px;
+    font-size: 1rem;
+}

@@ -1,51 +1,99 @@
-/*--------- CARACTERISTICAS ---------*/
+:root {
+    --primary-blue: #5dade2;
+    --primary-blue-hover: #3498db;
+    --bg-soft: #f4faff;
+    --text-dark: #2c3e50;
+    --border-light: #d6eaf8;
+}
 
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f8f9fa;
+    background: linear-gradient(to bottom, var(--bg-soft), #ffffff);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: var(--text-dark);
+}
+
+header {
+    background-color: white;
+    padding-left: 18px;
+    padding-right: 18px;
+    border-bottom: 2px solid var(--border-light);
+    box-shadow: 0 4px 10px rgba(93, 173, 226, 0.18);
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue-hover) !important;
 }
 
 .card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 16px !important;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 14px rgba(93, 173, 226, 0.22);
+    padding: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.32);
 }
 
-.card i {
-    color: #007bff;
+section.py-5 {
+    margin-left: 50px;
+    margin-right: 50px;
 }
 
-h2 {
+section.py-5 .container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+h2.text-center {
     font-weight: 700;
-    color: #333;
+    font-size: 28px;
+    color: var(--primary-blue-hover);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-left: 4px solid var(--primary-blue);
+    display: inline-block;
+    padding-left: 14px;
 }
 
-.card-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #333;
+i.fas {
+    color: var(--primary-blue-hover) !important;
+    filter: drop-shadow(0 2px 4px rgba(93, 173, 226, 0.4));
 }
 
-.card-text {
-    color: #666;
+section.py-5 {
+    padding-bottom: 40px !important;
 }
 
-footer a {
-    text-decoration: none;
+.btn-primary {
+    background-color: var(--primary-blue-hover) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease;
 }
 
-footer a:hover {
-    text-decoration: underline;
+.btn-primary:hover {
+    background-color: var(--primary-blue) !important;
+    transform: scale(1.03);
 }
 
-.card {
-    display: flex;
-    flex-direction: column;
+.btn-outline-primary {
+    border-color: var(--primary-blue-hover) !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease;
 }
 
-.card-body {
-    flex-grow: 1;
+.btn-outline-primary:hover {
+    background-color: #ffffff !important;
+    border-color: var(--primary-blue) !important;
+    color: var(--primary-blue-hover) !important;
+    transform: scale(1.03);
 }
