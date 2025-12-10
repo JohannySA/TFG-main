@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <html>
 
     <head>
@@ -26,23 +30,32 @@
     <body>
         <!--  HEADER PRINCIPAL  -->
         <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
-            <a href="main.html" class="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
+            <a href="main.php" class="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
                 <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap"><use xlink:href="#bootstrap"></use></svg>
             </a>
             <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
-                <li><a href="main.html" class="nav-link px-2 link-secondary">Home</a></li>
-                <li><a href="caracteristicas.html" class="nav-link px-2 link-dark">Características</a></li>
-                <li><a href="planesPago.html" class="nav-link px-2 link-dark">Planes de pago</a></li>
-                <li><a href="FAQs.html" class="nav-link px-2 link-dark">FAQs</a></li>
-                <li><a href="sobreNosotros.html" class="nav-link px-2 link-dark">Sobre nosotros</a></li>
+                <li><a href="main.php" class="nav-link px-2 link-secondary">Home</a></li>
+                <li><a href="caracteristicas.php" class="nav-link px-2 link-dark">Características</a></li>
+                <li><a href="planesPago.php" class="nav-link px-2 link-dark">Planes de pago</a></li>
+                <li><a href="FAQs.php" class="nav-link px-2 link-dark">FAQs</a></li>
+                <li><a href="sobreNosotros.php" class="nav-link px-2 link-dark">Sobre nosotros</a></li>
             </ul>
             <div class="col-md-3 text-end">
-                <button type="button" id="login" class="btn btn-outline-primary me-2" onclick="login()">Inicia Sesión</button>
-                <button type="button" id="iniciar" class="btn btn-primary me-2" onclick="signup()">Regístrate</button>
+                <?php if(isset($_SESSION['usuario'])): ?>
+                    <span class="me-3">Hola, <?php echo htmlspecialchars($_SESSION['usuario']); ?></span>
+                    <form style="display:inline;" action="logout.php" method="POST">
+                        <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+                    </form>
+                <?php else: ?>
+                    <button type="button" id="login" class="btn btn-outline-primary me-2" onclick="window.location.href='login.html'">Inicia Sesión</button>
+                    <button type="button" id="iniciar" class="btn btn-primary me-2" onclick="window.location.href='signup.html'">Regístrate</button>
+                <?php endif; ?>
             </div>
         </header>
 
-        <p>Visite la página oficial de <a href="https://www.comunidad.madrid/sites/default/files/gobierno_abierto/cuadro_cuentas_pc_esfl.pdf" target="_blank">CUADRO DE CUENTAS DEL PGC</a> para ayuda con el balance</p>
+        <div class="info-container">
+            <p>Visite la página oficial de <a href="https://www.comunidad.madrid/sites/default/files/gobierno_abierto/cuadro_cuentas_pc_esfl.pdf" target="_blank">CUADRO DE CUENTAS DEL PGC</a> para ayuda con el balance</p>
+        </div>
 
         <div class="tables-container">
             <!-- Left Table: Activo -->
@@ -78,6 +91,15 @@
                 <tr><td id="tableComponents">IV. Inversiones financieras a corto plazo</td><td id="tableComponents"><input type="number" id="DatoIzq2.4" value="0"></td></tr>
                 <tr><td id="tableComponents">V. Periodificaciones a corto plazo</td><td id="tableComponents"><input type="number" id="DatoIzq2.5" value="0"></td></tr>
                 <tr><td id="tableComponents">VI. Efectivo y otros activos líquidos equivalentes</td><td id="tableComponents"><input type="number" id="DatoIzq2.6" value="0"></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
+                <tr class="spacer-row"><td></td><td></td></tr>
                 <tr><td id="tableTitle">TOTAL ACTIVO (Activo NC + Activo C)</td><td id="tableTitle"><p id="TotalAncAc"></p></td></tr>
             </table>
 
@@ -152,7 +174,7 @@
                 const total = v1 + v2 + v3;
 
                 if (total === 0) {
-                  alert("No es posible crear el gráfico con estos datos");
+                  //alert("No es posible crear el gráfico con estos datos");
                   return;
                 }
 
@@ -198,11 +220,11 @@
         <div class="container pt-5">
             <section class="mb-5">
                 <div class="row d-flex justify-content-center">
-                    <div class="col-md-2"><a href="main.html" class="text-white">Home</a></div>
-                    <div class="col-md-2"><a href="sobreNosotros.html" class="text-white">Sobre Nosotros</a></div>
-                    <div class="col-md-2"><a href="planesPago.html" class="text-white">Planes de pago</a></div>
-                    <div class="col-md-2"><a href="FAQs.html" class="text-white">FAQs</a></div>
-                    <div class="col-md-2"><a href="contactanos.html" class="text-white">Contáctanos</a></div>
+                    <div class="col-md-2"><a href="main.php" class="text-white">Home</a></div>
+                    <div class="col-md-2"><a href="sobreNosotros.php" class="text-white">Sobre Nosotros</a></div>
+                    <div class="col-md-2"><a href="planesPago.php" class="text-white">Planes de pago</a></div>
+                    <div class="col-md-2"><a href="FAQs.php" class="text-white">FAQs</a></div>
+                    <div class="col-md-2"><a href="contactanos.php" class="text-white">Contáctanos</a></div>
                 </div>
             </section>
             <hr class="my-5" />

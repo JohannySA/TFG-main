@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <html>
 
     <head>
@@ -27,19 +31,26 @@
 
         <!--  HEADER PRINCIPAL  -->
         <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
-            <a href="main.html" class="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
+            <a href="main.php" class="d-flex align-items-center col-md-3 mb-2 mb-md-0 text-dark text-decoration-none">
                 <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap"><use xlink:href="#bootstrap"></use></svg>
             </a>
             <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
-                <li><a href="main.html" class="nav-link px-2 link-dark">Home</a></li>
-                <li><a href="caracteristicas.html" class="nav-link px-2 link-dark">Características</a></li>
-                <li><a href="planesPago.html" class="nav-link px-2 link-dark">Planes de pago</a></li>
-                <li><a href="FAQs.html" class="nav-link px-2 link-secondary">FAQs</a></li>
-                <li><a href="sobreNosotros.html" class="nav-link px-2 link-dark">Sobre nosotros</a></li>
+                <li><a href="main.php" class="nav-link px-2 link-secondary">Home</a></li>
+                <li><a href="caracteristicas.php" class="nav-link px-2 link-dark">Características</a></li>
+                <li><a href="planesPago.php" class="nav-link px-2 link-dark">Planes de pago</a></li>
+                <li><a href="FAQs.php" class="nav-link px-2 link-dark">FAQs</a></li>
+                <li><a href="sobreNosotros.php" class="nav-link px-2 link-dark">Sobre nosotros</a></li>
             </ul>
             <div class="col-md-3 text-end">
-                <button type="button" id="login" class="btn btn-outline-primary me-2" onclick="login()">Inicia Sesión</button>
-                <button type="button" id="iniciar" class="btn btn-primary me-2" onclick="signup()">Regístrate</button>
+                <?php if(isset($_SESSION['usuario'])): ?>
+                    <span class="me-3">Hola, <?php echo htmlspecialchars($_SESSION['usuario']); ?></span>
+                    <form style="display:inline;" action="logout.php" method="POST">
+                        <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+                    </form>
+                <?php else: ?>
+                    <button type="button" id="login" class="btn btn-outline-primary me-2" onclick="window.location.href='login.html'">Inicia Sesión</button>
+                    <button type="button" id="iniciar" class="btn btn-primary me-2" onclick="window.location.href='signup.html'">Regístrate</button>
+                <?php endif; ?>
             </div>
         </header>
 
@@ -112,5 +123,40 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     </body>
+
+    <footer class="text-center text-white" style="background: linear-gradient(90deg, #343a40, #495057);">
+        <div class="container pt-5">
+            <section class="mb-5">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-md-2"><a href="main.php" class="text-white">Home</a></div>
+                    <div class="col-md-2"><a href="sobreNosotros.php" class="text-white">Sobre Nosotros</a></div>
+                    <div class="col-md-2"><a href="planesPago.php" class="text-white">Planes de pago</a></div>
+                    <div class="col-md-2"><a href="FAQs.php" class="text-white">FAQs</a></div>
+                    <div class="col-md-2"><a href="contactanos.php" class="text-white">Contáctanos</a></div>
+                </div>
+            </section>
+            <hr class="my-5" />
+            <section class="mb-5">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-lg-8">
+                        <p>
+                            Simplifique la gestión de su balance financiero con nuestra herramienta integrada. 
+                            Obtenga análisis precisos y en tiempo real para tomar decisiones informadas.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section class="social-icons mb-5">
+                <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-4"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-4"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white me-4"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-white me-4"><i class="fab fa-github"></i></a>
+            </section>
+        </div>
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2025 Balance Calculator. Todos los derechos reservados.
+        </div>
+    </footer>
 
 </html>
